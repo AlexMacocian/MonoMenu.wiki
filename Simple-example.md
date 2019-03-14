@@ -190,4 +190,4 @@ Inside it, place the following:
 To be able to launch successfully, make sure you have in your content pipeline an image called `picture` and a spritefont called `font`.
 
 # Showcase
-![Alt Text](https://media.giphy.com/media/3gPO0YEV7cERWKtYtc/giphy.mp4)
+![Alt Text](https://media.giphy.com/media/3gPO0YEV7cERWKtYtc/source.gif)
