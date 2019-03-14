@@ -188,3 +188,6 @@ Inside it, place the following:
 ```
 # Note
 To be able to launch successfully, make sure you have in your content pipeline an image called `picture` and a spritefont called `font`.
+
+# Showcase
+![Alt Text](https://media.giphy.com/media/3gPO0YEV7cERWKtYtc/200w_d.gif)
