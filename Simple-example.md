@@ -18,6 +18,10 @@ And lastly add the following in `Draw(GameTime gameTime)`
 ```C#
 m.Draw(spriteBatch);
 ```
+When resizing the window, add the following code after the resizing has taken place.
+```C#
+m.Resize();
+```
 # XML Part
 In the folder where the executable is located create a new file called `test.xml`
 Inside it, place the following:
