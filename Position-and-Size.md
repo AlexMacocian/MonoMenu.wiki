@@ -1,15 +1,21 @@
 Each node has the following properties:
 `RelativeX`, `RelativeY`, `Width`, `Height`.
 
-# XML
+# XML / XAML
 ## Scaling
 In XML, they can be set to values. If the node is supposed to scale to their parent, a `%` is added to the value to signify percentage.
 ```XML
 <Width>50</Width>
 ```
+```XAML
+<Node Width="50"/>
+```
 The above code sets the width to 50 pixels
 ```XML
 <Width>50%</Width>
+```
+```XAML
+<Node Width="50%"/>
 ```
 The above code sets the width to 50% of the parent.
 
