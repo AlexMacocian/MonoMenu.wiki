@@ -9,6 +9,10 @@ And initialize it in `LoadContent()` method as follows:
 m = new MonoMenu(GraphicsDevice, Content);
 m.Load("test.xml");
 ```
+or
+```C#
+m.Load("text.xaml");
+```
 Then, add the following in `Update(GameTime gameTime)`
 ```C#
 MouseInput.Poll(gameTime);
@@ -186,6 +190,48 @@ Inside it, place the following:
 	</Rectangle> 
 </Menu>
 ```
+
+# XAML
+If you want to use xaml, create a file called `test.xaml` in the folder where the executable is located.
+Inside it place the following:
+```XAML
+<Menu>
+	<Style Name="SomeStyle" BorderColor="Black" BorderSize="0" Foreground="White" Background="Red" FontSize="12"></Style>
+	<Rectangle Name="BaseRectangle" Style="SomeStyle" Width="50%" Height="50%" Background="Blue" Text="Welcome" Foreground="White" BorderSize="0"
+		BorderColor="Black" Font="font">
+		<Events>
+			<AnimatedEvent Type="MouseEnter" Target="Background" From="Blue" To="DodgerBlue" Duration="100"></AnimatedEvent>
+			<AnimatedEvent Type="MouseLeave" Target="Background" From="DodgerBlue" To="Blue" Duration="100"></AnimatedEvent>
+			<AnimatedEvent Name="SizeAnimation" Type="LeftMouseDown" Target="Width" From="50%" To="100%" Duration="400"></AnimatedEvent>
+			<AnimatedEvent Type="LeftMouseDown" Target="Height" From="50%" To="100%" Duration="400"></AnimatedEvent>
+			<AnimatedEvent Type="RightMouseDown" Target="Width" From="100%" To="50%" Duration="400"></AnimatedEvent>
+			<AnimatedEvent Type="RightMouseDown" Target="Height" From="100%" To="50%" Duration="400"></AnimatedEvent>
+			<AnimatedEvent Type="AnimationFinished" Trigger="SizeAnimation" Target="FontSize" From="12" To="24" Duration="200"></AnimatedEvent>
+		</Events>
+		<Children>
+			<Ellipse RelativeX="0" RelativeY="0" Width="30" Height="30" BorderSize="1" BorderColor="#FFFFFF" VerticalAlignment="Top" HorizontalAlignment="Right" 
+			Background="#000000">
+				<Events>
+					<AnimatedEvent Type="DoubleClick" Target="BorderSize" From="1" To="5" Duration="300"></AnimatedEvent>
+					<AnimatedEvent Type="DoubleClick" Target="BorderColor" From="#000000" To="#FFFFFF" Duration="300"></AnimatedEvent>
+					<BasicEvent Type="Click" Target="Visibility" Value="Hidden"></BasicEvent>
+					<BasicEvent Type="RightMouseDown" Target="Visibility" Value="Visible"></BasicEvent>
+				</Events>
+			</Ellipse>
+			<Image Source="picture" Width="300" Height="300" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Image" Foreground="White" Font="font">
+				<Events>
+					<AnimatedEvent Type="LeftMouseDown" Target="BorderSize" From="0" To="50" Duration="2000"></AnimatedEvent>
+					<AnimatedEvent Type="LeftMouseDown" Target="BorderColor" From="Black" To="White" Duration="2000"></AnimatedEvent>
+					<AnimatedEvent Type="RightMouseDown" Target="BorderSize" From="50" To="0" Duration="2000"></AnimatedEvent>
+					<AnimatedEvent Type="RightMouseDown" Target="BorderColor" From="White" To="Black" Duration="2000"></AnimatedEvent>
+					<BasicEvent Type="DoubleClick" Target="Visibility" Value="Hidden"></BasicEvent>
+				</Events>
+			</Image>
+		</Children>
+	</Rectangle> 
+</Menu>
+```
+
 # Note
 To be able to launch successfully, make sure you have in your content pipeline an image called `picture` and a spritefont called `font`.
 
