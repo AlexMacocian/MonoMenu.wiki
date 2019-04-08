@@ -17,18 +17,18 @@ LogicalNode is the base node of the logical tree. It supports the following feat
 * `BorderColor` Color of the border. Only valid when node has a background and its BorderSize is bigger than 0.
 * `FontSize`  Size of the font.
 * `BorderSize`  Size of the border. It applies on all sides of the border.
-* `RelativeX`  X coordinate relative to its parent. Calculated depending on alignment and `PercentageX`.
-* `RelativeY`  Y coordinate relative to its parent. Calculated depending on alignment and `PercentageY`.
-* `Width`  Width of the node. Cannot be set directly. The value is absolute.
-* `Height`  Height of the node. Cannot be set directly. The value is absolute.
-* `DesiredWidth`  Desired width of the node. Value specifies the desired width of the node. Used in corelation with `PercentageX` to obtain `Width`.
-* `DesiredHeight`  Desired height of the node. Value specifies the desired height of the node. Used in corelation with `PercentageY` to obtain `Height`.
+* `RelativeX`  X coordinate relative to its parent.
+* `RelativeY`  Y coordinate relative to its parent.
+* `Width`  Width of the node. Cannot be set directly.
+* `Height`  Height of the node. Cannot be set directly.
 * `Style`  Name of style to be applied to node.
 * `VerticalAlignment`  Vertical alignment of the node relative to its parents. Can be either `Top`, `Bottom`, `Center`, `Stretch`. By default, it is set to center.
 * `HorizontalAlignment`  Horizontal alignment of the node relative to its parents. Can be either `Left`, `Right`, `Center`, `Stretch`. By default, it is set to center.
 * `VerticalTextAlignment`  Vertical alignment of the text inside the node. Same values as `VerticalAlignment`.
 * `HorizontalTextAlignment`  Horizontal alignment of the text inside the node. Same values as `HorizontalAlignment`.
 * `Text`  Text to be displayed by the node.
+* `Font`  Name of the font to be used. MonoMenu loads that font using `contentManager.Load<SpriteFont>(Font)`.
+Thus, make sure that the font you are requesting is actually present in your content pipeline.
 * `Visibility`  Visibility of the node. Can be either `Visible` or `Hidden`.
 * `AutoArrange`  Boolean value. Overrides the settings of the children and automatically arranges them based on `Orientation`.
 * `InvalidLayout`  Returns true if the layout is currently invalid. Can be set to trigger recalculation of layout.
