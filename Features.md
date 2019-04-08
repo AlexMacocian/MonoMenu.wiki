@@ -17,10 +17,12 @@ LogicalNode is the base node of the logical tree. It supports the following feat
 * `BorderColor` Color of the border. Only valid when node has a background and its BorderSize is bigger than 0.
 * `FontSize`  Size of the font.
 * `BorderSize`  Size of the border. It applies on all sides of the border.
-* `RelativeX`  X coordinate relative to its parent. Calculated depending on alignment.
-* `RelativeY`  Y coordinate relative to its parent. Calculated depending on alignment.
-* `Width`  Width of the node.
-* `Height`  Height of the node.
+* `RelativeX`  X coordinate relative to its parent. Calculated depending on alignment and `PercentageX`.
+* `RelativeY`  Y coordinate relative to its parent. Calculated depending on alignment and `PercentageY`.
+* `Width`  Width of the node. Cannot be set directly. The value is absolute.
+* `Height`  Height of the node. Cannot be set directly. The value is absolute.
+* `DesiredWidth`  Desired width of the node. Value specifies the desired width of the node. Used in corelation with `PercentageX` to obtain `Width`.
+* `DesiredHeight`  Desired height of the node. Value specifies the desired height of the node. Used in corelation with `PercentageY` to obtain `Height`.
 * `Style`  Name of style to be applied to node.
 * `VerticalAlignment`  Vertical alignment of the node relative to its parents. Can be either `Top`, `Bottom`, `Center`, `Stretch`. By default, it is set to center.
 * `HorizontalAlignment`  Horizontal alignment of the node relative to its parents. Can be either `Left`, `Right`, `Center`, `Stretch`. By default, it is set to center.
@@ -29,9 +31,12 @@ LogicalNode is the base node of the logical tree. It supports the following feat
 * `Text`  Text to be displayed by the node.
 * `Visibility`  Visibility of the node. Can be either `Visible` or `Hidden`.
 * `AutoArrange`  Boolean value. Overrides the settings of the children and automatically arranges them based on `Orientation`.
+* `InvalidLayout`  Returns true if the layout is currently invalid. Can be set to trigger recalculation of layout.
 * `Orientation`  Sets the orientation for arranging the children of this node. Can be either `Horizontal` or `Vertical`.
 * `Events`  Defines events and behavior of the node.
 * `Children`  Contains the definition of the children of current node.
+* `Focused`  Returns true if node is currently focused. Can be set to change the current focus of the menu.
+* `TextWrapping`  Boolean value that specifies if node wraps the text it contains.
 ## Rectangle
 Rectangle is a type of logical node that draws a rectangle onto its buffer as background.
 ## Ellipse
@@ -40,8 +45,10 @@ Ellipse is a type of logical node that draws an ellipse onto its buffer as backg
 Circle is a generalization of the Ellipse node.
 * `Radius`  Defines `Width` and `Height` of the Circle using the radius value.
 ## Image
+Image is a node that allows the drawing of an image provided by `Source`
 * `Source`  Name of the image. The image source is loaded using `ContentManager` as `Texture2D`.
-
+## Textbox
+Textbox is a node that allows capturing and displaying of user text input.
 # Visual Nodes
 VisualNode contains the visual functionality of the LogicalNode. The user will mostly interact only with the LogicalNode as the VisualNode is maintained completely by LogicalNode.
 
@@ -86,10 +93,19 @@ Animated events are events that when triggered perform an animation.
 * `Trigger`  In case the `Type` is set to `AnimationFinished`, `Trigger` will contain the name of the triggering animation. In case this field is empty, the animation will get triggered on any previous animation and will keep triggering itself in a loop.
 
 # Code-behind events
-There are a number of events that can be subscribed to. Each LogicalNode has 'MouseOver', 'Click', 'DoubleClick', 'Dragging', 'MouseEnter', 'MouseLeave', 'LeftMouseDown', 'LeftMouseUp', 'RightMouseDown', 'RightMouseUp', 'OnResize' that can be subscribed to offer additional functionality when these events occur.
+There are a number of events that can be subscribed to. Each LogicalNode has 'MouseOver', 'Click', 'DoubleClick', 'Dragging', 'MouseEnter', 'MouseLeave', 'LeftMouseDown', 'LeftMouseUp', 'RightMouseDown', 'RightMouseUp', 'OnResize', `OnFocusChange` that can be subscribed to offer additional functionality when these events occur.
 
 To access these events, the following can be done in code:
 ```C#
 m["NodeName"].Clicked += NodeNameClicked(Object sender, EventArgs e);
 ```
-Sender is always the object clicked.
+Sender is always the node that invokes the event.
+
+# Effects
+Effects are procedures that are run on the visual buffer of the node after the drawing has finished. The procedures themselves can alter the buffer in any desired way.
+They contain a common property called `Name` which can be used when accessing the effects currently running on an node.
+## Blur effect
+One implemented effect is the blur effect. The method of blurring is Gaussian Blur. The following properties can be set:
+* `Kernel`  Can be either Gaussian or Box. This speifies the Kernel Matrix used by the algorithm to generate the blurring effect.
+* `Radius`  Is an int value that is directly proportional to the strength of the blur effect.
+* `HarwareAccelerated`  Boolean value that specifies if the blurring is done by the CPU or by the GPU. Due to the fact that the CPU and GPU algorithm are not entirely similar, using hardware acceleration may have a slightly different result.
